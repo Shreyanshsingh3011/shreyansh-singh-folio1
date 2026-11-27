@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 const socialLinks = [
   { icon: Mail, label: "Personal Email", href: "mailto:shreyansh.singh3011@gmail.com", username: "shreyansh.singh3011@gmail.com" },
   { icon: Mail, label: "Business Email", href: "mailto:hi@sthapanatechnologies.com", username: "hi@sthapanatechnologies.com" },
-  { icon: Phone, label: "WhatsApp", href: "https://wa.me/919755957283", username: "+91-9755957283" },
+  { icon: Phone, label: "WhatsApp", href: "https://wa.me/917355201794", username: "+91-7355201794" },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/shreyansh-singh-259773216", username: "shreyansh-singh" },
 ];
 
