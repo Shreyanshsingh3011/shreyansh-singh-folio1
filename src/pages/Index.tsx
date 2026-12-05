@@ -69,7 +69,7 @@ const styles = `
   .folio .portrait { position:relative; background:#dce4d8; aspect-ratio:4/4.65; border-radius:12px; overflow:hidden; }
   .folio .portrait img { height:100%;object-fit:cover;object-position:50% 30%; }
   .folio .portrait-caption { display:flex; justify-content:space-between; gap:10px; padding-top:12px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:600; }
-  .folio .proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); }
+  .folio .proof { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--line); }
   .folio .proof a,.folio .proof div { padding:22px 24px; min-width:0; }
   .folio .proof > :first-child { padding-left:0; }
   .folio .proof > :not(:first-child) { border-left:1px solid var(--line); }
@@ -186,7 +186,7 @@ export default function Index() {
           </section>
           <div className="proof" aria-label="Selected milestones">
             <a href="#latest"><strong>$500M</strong><span>Signed investment LOI</span></a>
-            <a href="#journey"><strong>21</strong><span>Age at CEO appointment</span></a>
+            
             <div><strong>3</strong><span>Core sectors: AI, energy, defence</span></div>
           </div>
           <section className="section" id="latest">
