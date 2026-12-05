@@ -73,6 +73,23 @@ export function ProjectsSection() {
           </p>
         </motion.div>
 
+        <motion.article initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7 }} className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] gap-8 items-center p-6 md:p-10 rounded-3xl glass mb-12 overflow-hidden" aria-labelledby="cloud-energy-loi-title">
+          <div>
+            <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">Latest Accomplishment · November 2026</span>
+            <p className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-primary mb-3">US$500 million</p>
+            <h3 id="cloud-energy-loi-title" className="text-2xl md:text-3xl font-bold mb-4">Cloud Energy × USD.SOLAR — Signed Investment LOI</h3>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-4">
+              Signed a letter of intent with USD.SOLAR outlining a proposed US$500 million equity investment programme for solar energy infrastructure. This marks a significant milestone in Cloud Energy's mission to originate, develop and finance scalable clean-energy projects.
+            </p>
+            <p className="text-sm text-muted-foreground mb-6">The LOI is non-binding; individual investments are subject to project due diligence, approvals and definitive agreements.</p>
+            <a href="/cloud-energy/" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">Explore Cloud Energy <ArrowRight className="w-4 h-4" /></a>
+          </div>
+          <figure className="rounded-2xl overflow-hidden bg-secondary">
+            <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JNSn6AW1r6aYkoT0BwdA7n8hWR/59428597-f688-4097-83af-73c0235be580.jpg" alt="Photograph commemorating the Cloud Energy and USD.SOLAR LOI milestone" width="1056" height="1408" loading="lazy" decoding="async" className="w-full h-auto max-h-[480px] object-contain" />
+            <figcaption className="px-4 py-3 text-sm text-muted-foreground text-center">Cloud Energy · Investment programme milestone</figcaption>
+          </figure>
+        </motion.article>
+
         <div className="grid lg:grid-cols-2 gap-8 mb-8">
           {projects.filter(p => p.featured).map((project, index) => (
             <motion.a key={project.id} href={project.link} initial={{ opacity: 0, y: 40 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.1 * index }} className="group relative p-8 lg:p-10 rounded-3xl glass hover-glow overflow-hidden block">
