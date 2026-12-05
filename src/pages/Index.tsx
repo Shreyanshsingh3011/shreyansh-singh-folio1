@@ -66,8 +66,8 @@ const styles = `
   .folio .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
   .folio .portrait-wrap { position:relative; padding:12px 12px 0 0; }
   .folio .portrait-wrap:before { content:""; position:absolute; top:0; right:0; width:75%;height:75%;border:1px solid #b7c4b4;border-radius:18px; }
-  .folio .portrait { position:relative; background:#dce4d8; aspect-ratio:4/4.65; border-radius:12px; overflow:hidden; }
-  .folio .portrait img { height:100%;object-fit:cover;object-position:50% 30%; }
+  .folio .portrait { position:relative; background:#080808; aspect-ratio:4/5; border-radius:12px; overflow:hidden; }
+  .folio .portrait img { height:100%;object-fit:contain;object-position:center; }
   .folio .portrait-caption { display:flex; justify-content:space-between; gap:10px; padding-top:12px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:600; }
   .folio .proof { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--line); }
   .folio .proof a,.folio .proof div { padding:22px 24px; min-width:0; }
@@ -105,7 +105,7 @@ const styles = `
   .folio .about .bio { font-size:clamp(19px,2.2vw,27px);letter-spacing:-.026em;line-height:1.5; }
   .folio .about .bio + p { color:var(--muted);margin-top:20px; }
   .folio .text-link { display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--green);margin-top:22px;border-bottom:1px solid currentColor;padding-bottom:3px; }
-  .folio .gallery { display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:40px; }
+  .folio .about-portrait { margin:28px 0 0; width:min(100%,280px); border-radius:10px; overflow:hidden; background:#d4dbcf; } .folio .about-portrait img { aspect-ratio:1/1; object-fit:cover; object-position:center 25%; } .folio .gallery { display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:40px; }
   .folio .gallery figure { margin:0;position:relative;overflow:hidden;border-radius:10px;background:#d4dbcf; }
   .folio .gallery figure:first-child { grid-row:span 2; }
   .folio .gallery figure:last-child { grid-column:span 2; }
@@ -143,7 +143,7 @@ const styles = `
   @media(max-width:760px) {
     .folio .shell{width:calc(100% - 36px)} .folio .header-inner{min-height:64px;gap:12px} .folio .header .desktop-cta{display:none} .folio .menu-toggle{display:block}
     .folio .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);padding:20px 18px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0} .folio .nav.open{display:flex} .folio .nav a{padding:13px 8px}
-    .folio .hero{grid-template-columns:1fr;gap:30px;padding:46px 0 30px} .folio .hero h1{font-size:clamp(62px,14vw,96px)} .folio .portrait-wrap{max-width:460px;width:100%;margin:auto} .folio .portrait{aspect-ratio:1/1}
+    .folio .hero{grid-template-columns:1fr;gap:30px;padding:46px 0 30px} .folio .hero h1{font-size:clamp(62px,14vw,96px)} .folio .portrait-wrap{max-width:460px;width:100%;margin:auto} .folio .portrait{aspect-ratio:3/4}
     .folio .proof a,.folio .proof div{padding:16px 9px} .folio .proof strong{font-size:clamp(22px,5.7vw,34px)} .folio .proof span{font-size:10px}
     .folio .section{padding:52px 0;scroll-margin-top:65px} .folio .section-head{display:block;margin-bottom:25px} .folio .section-head p{margin-top:14px} .folio .feature{grid-template-columns:1fr} .folio .feature-copy{padding:27px 23px} .folio .feature-number{font-size:clamp(70px,19vw,108px)} .folio .feature-photo{padding:12px 12px 0} .folio .feature-photo img{max-height:470px}
     .folio .venture-grid{grid-template-columns:1fr} .folio .venture,.folio .venture:nth-child(-n+2){grid-column:auto;min-height:0} .folio .venture-top{margin-bottom:15px}
@@ -180,7 +180,7 @@ export default function Index() {
               <div className="actions"><a className="button primary" href="#projects">Explore my work <ArrowDown size={16}/></a><a className="button outline" href="#about">About me <ArrowUpRight size={16}/></a></div>
             </div>
             <div className="portrait-wrap">
-              <div className="portrait"><img src={portrait} alt="Portrait of Shreyansh Singh" width="768" height="768" fetchPriority="high"/></div>
+              <div className="portrait"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JNSn6AW1r6aYkoT0BwdA7n8hWR/2d34e6ba-1e29-4aeb-8d2b-a9d9c4978a95.png" alt="Black-and-white portrait of Shreyansh Singh" width="1056" height="1408" fetchPriority="high" decoding="async"/></div>
               <div className="portrait-caption"><span>Shreyansh Singh</span><span>India · Building globally</span></div>
             </div>
           </section>
@@ -213,7 +213,7 @@ export default function Index() {
           <div className="shell">
             <div className="about-grid">
               <div><div className="eyebrow">About me</div><h2>Entrepreneur.<br/>Technologist.<br/>Builder.</h2></div>
-              <div><p className="bio">I'm the founder of Sthapana Technologies, Cloud Energy and WapVenture. My work spans artificial intelligence, clean energy, defence technology and enterprise software.</p><p>I was appointed CEO of Connect India Japan at 21 and am a published author and former Editor-in-Chief of a bilingual India–Japan magazine. My focus is building technology and businesses with long-term, global impact.</p><a className="text-link" href="/about/shreyansh-singh/">Read my official biography <ArrowUpRight size={16}/></a></div>
+              <div><p className="bio">I'm the founder of Sthapana Technologies, Cloud Energy and WapVenture. My work spans artificial intelligence, clean energy, defence technology and enterprise software.</p><p>I was appointed CEO of Connect India Japan at 21 and am a published author and former Editor-in-Chief of a bilingual India–Japan magazine. My focus is building technology and businesses with long-term, global impact.</p><a className="text-link" href="/about/shreyansh-singh/">Read my official biography <ArrowUpRight size={16}/></a><figure className="about-portrait"><img src={portrait} alt="Professional portrait of Shreyansh Singh" width="768" height="768" loading="lazy" decoding="async"/></figure></div>
             </div>
             <div className="gallery">
               <figure><img src={conclave} alt="Shreyansh speaking at the Rising Sun Conclave" loading="lazy"/><figcaption>Rising Sun Conclave · Youngest speaker</figcaption></figure>
